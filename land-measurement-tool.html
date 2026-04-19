@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land Measurement Tool</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        label, select, input { margin: 10px; }
+    </style>
+    <script>
+        function convertArea() {
+            let fromUnit = document.getElementById('fromUnit').value;
+            let toUnit = document.getElementById('toUnit').value;
+            let areaValue = parseFloat(document.getElementById('areaValue').value);
+            let result;
+
+            // Conversion factors
+            const conversionFactors = {
+                "hectare": 10000, // square meters
+                "acre": 4046.86,
+                "gatha": 505.857,
+                "square_meter": 1,
+                "square_feet": 0.092903
+            };
+
+            // Convert to square meters first
+            let areaInSquareMeters = areaValue * conversionFactors[fromUnit];
+            // Then convert to the desired unit
+            result = areaInSquareMeters / conversionFactors[toUnit];
+
+            document.getElementById('result').innerText = `Result: ${result.toFixed(4)} ${toUnit}`;
+        }
+
+        function initMap() {
+            const map = new google.maps.Map(document.getElementById('map'), {
+                center: { lat: -34.397, lng: 150.644 },
+                zoom: 8
+            });
+        }
+    </script>
+</head>
+<body>
+    <h1>Land Measurement Converter</h1>
+    <label for="fromUnit">From:</label>
+    <select id="fromUnit">
+        <option value="hectare">Hectare</option>
+        <option value="acre">Acre</option>
+        <option value="gatha">Gatha</option>
+        <option value="square_meter">Square Meter</option>
+        <option value="square_feet">Square Feet</option>
+    </select>
+    <br>
+    <label for="areaValue">Area Value:</label>
+    <input type="number" id="areaValue" placeholder="Enter area" />
+    <br>
+    <label for="toUnit">To:</label>
+    <select id="toUnit">
+        <option value="hectare">Hectare</option>
+        <option value="acre">Acre</option>
+        <option value="gatha">Gatha</option>
+        <option value="square_meter">Square Meter</option>
+        <option value="square_feet">Square Feet</option>
+    </select>
+    <br>
+    <button onclick="convertArea()">Convert</button>
+    <p id="result"></p>
+
+    <h2>GPS Mapping</h2>
+    <div id="map" style="height: 500px; width: 100%;"></div>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"></script>
+</body>
+</html>
